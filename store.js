@@ -1,4 +1,4 @@
-export const V = 'a1';
+export const V = 'b1';
 // অ্যাপের ছোট সেটিংস। এখানে কোনো গোপন তথ্য নেই (টোকেন আলাদা ভল্টে)।
 const PREFS = 'jn.prefs.v1', GH = 'jn.gh.v1';
 export const AUTOLOCK_OPTIONS = [[0, 'সাথে সাথে'], [1, '১ মিনিট পরে'], [5, '৫ মিনিট পরে'], [15, '১৫ মিনিট পরে']];

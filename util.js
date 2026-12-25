@@ -1,4 +1,4 @@
-export const V = 'a1';
+export const V = 'b1';
 // ছোট সাহায্যকারী ফাংশন। সব UI নিরাপদ DOM দিয়ে বানানো হয় (কখনো innerHTML নয়)।
 export const $ = (s, r = document) => r.querySelector(s);
 
@@ -60,4 +60,20 @@ export function fmtWait(sec) {
 export function fmtTime(ts) {
   try { return new Date(ts).toLocaleString('bn-BD', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); }
   catch (e) { return new Date(ts).toLocaleString(); }
+}
+
+// ---- ফর্ম ও তালিকার ছোট উপাদান ----
+export const badge = (text, kind = 'nc') => h('span', { class: 'bd ' + kind, text });
+export const note = (kind, text) => h('div', { class: 'note ' + kind, role: kind === 'err' ? 'alert' : null, text });
+export const empty = text => h('div', { class: 'card sm center', text });
+export function fld(id, label, control, hint) {
+  return h('div', { class: 'field' }, h('label', { for: id, text: label }), control, hint ? h('div', { class: 'hint', text: hint }) : null);
+}
+export function chipRow(items, isOn, onPick, label) {
+  return h('div', { class: 'chips', role: 'group', 'aria-label': label || null }, items.map(([v, t]) =>
+    h('button', { type: 'button', class: 'chip' + (isOn(v) ? ' on' : ''), 'aria-pressed': String(isOn(v)), on: { click: () => onPick(v) }, text: t })));
+}
+export function downloadBlob(name, blob) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
