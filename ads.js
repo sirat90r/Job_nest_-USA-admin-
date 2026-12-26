@@ -1,8 +1,8 @@
-import { h, toast, bn, note, empty, badge, chipRow } from './util.js?v=b1';
-import * as data from './data.js?v=b1';
-import { isHttps } from './validation.js?v=b1';
-import { push, back, redraw, ui } from './nav.js?v=b1';
-export const V = 'b1';
+import { h, toast, bn, note, empty, badge, chipRow } from './util.js?v=b2';
+import * as data from './data.js?v=b2';
+import { isHttps } from './validation.js?v=b2';
+import { push, back, redraw, ui } from './nav.js?v=b2';
+export const V = 'b2';
 // সাইট ঠিক এই ৪৬টি স্লট চেনে। অচেনা স্লট (যদি থাকে) যেমন আছে তেমন রাখা হয়।
 const PG = { H: 'Home', C: 'Category', J: 'Job', R: 'Check', S: 'Scam Safety', A: 'About', K: 'Contact', P: 'Privacy', M: 'Terms', D: 'Disclaimer' };
 const GROUPS = [['home', 'Home'], ['cat', 'Category'], ['job', 'Job'], ['chk', 'Check'], ['saf', 'Scam Safety'], ['oth', 'অন্যান্য পেজ']];
@@ -10,7 +10,7 @@ const RAW = 'H1|home|banner|হিরো ও পরিসংখ্যানে�
   + 'C1|cat|banner|টাইটেলের নিচে;C2|cat|native|জব কার্ড|3;C3|cat|rect300x250|জব কার্ড|6;C4|cat|native|জব কার্ড|10;C5|cat|sticky|নিচে আটকে (শুধু মোবাইল);C6|cat|rect300x250|ফুটারের ওপরে;C7|cat|native|প্রথম জবের আগে|0;'
   + 'J1|job|banner|সারাংশের নিচে;J2|job|rect300x250|যোগ্যতার মাঝখানে;J3|job|native|যোগ্যতার পরে;J4|job|rect300x250|Similar jobs-এর ওপরে;J5|job|native|Similar jobs-এর নিচে;J6|job|sticky|নিচে আটকে (শুধু মোবাইল);J7|job|native|ফুটারের ওপরে;'
   + 'R1|chk|banner|চেকলিস্টের ওপরে;R2|chk|rect300x250|বাটনের নিচে;R3|chk|banner|একদম নিচে;S1|saf|banner|উপরে;S2|saf|rect300x250|লাল পতাকার পরে;S3|saf|native|নিরাপদ ধাপের পরে;S4|saf|banner|রিপোর্ট ফর্মের আগে;'
-  + 'A1|oth|banner|উপরে;A2|oth|native|মাঝে;A3|oth|rect300x250|নিচে;K1|oth|banner|উপরে;K3|oth|rect300x250|নিচে;P1|oth|banner|উপরে;P2|oth|native|মাঝে;P3|oth|rect300x250|নিচে;M1|oth|banner|উপরে;M2|oth|native|মাঝে;M3|oth|rect300x250|নিচে;D1|oth|banner|উপরে;D2|oth|native|মাঝে;D3|oth|rect300x250|নিচে';
+  + 'A1|oth|banner|উপরে;A2|oth|native|মাঝে;A3|oth|rect300x250|নিচে;K1|oth|banner|উপরে;K3|oth|rect300x250|নিচে;P1|oth|banner|উপরে;P2|oth|native|মাঝে;P3|oth|rect300x250|নিচে;M1|oth|banner|উপরে;M2|oth|native|মাঝে;M3|oth|rect300x250|নিচে;D1|oth|banner|উপরে;D2|oth|native|মাঝে;D3|oth|rect300x250|নিচে;K2|oth|native|মাঝে;A4|oth|sticky|নিচে আটকে;K4|oth|sticky|নিচে আটকে;P4|oth|sticky|নিচে আটকে;M4|oth|sticky|নিচে আটকে;D4|oth|sticky|নিচে আটকে';
 export const META = RAW.split(';').filter(Boolean).map(r => { const f = r.split('|'); return { id: f[0], grp: f[1], type: f[2], pos: f[3], feed: f[4] !== undefined, ac: f[4] !== undefined ? +f[4] : 0, pg: PG[f[0][0]] }; });
 const metaOf = id => META.find(m => m.id === id);
 const TYPES = [['banner', 'banner (৩২০x৫০)'], ['native', 'native'], ['rect300x250', 'rect (৩০০x২৫০)'], ['sticky', 'sticky (নিচে আটকে)']];
@@ -67,7 +67,7 @@ export function adsScreen() {
     h('div', { class: 'g2' }, h('button', { type: 'button', class: 't', text: 'এই পেজের সব চালু', on: { click: () => bulk(ids, true, 'এই পেজের সব অ্যাড চালু হবে') } }), h('button', { type: 'button', class: 't', text: 'এই পেজের সব বন্ধ', on: { click: () => bulk(ids, false, 'এই পেজের সব অ্যাড বন্ধ হবে') } })),
     list.map(slotRow),
     unknown.length ? h('div', null, h('h3', { text: 'অচেনা স্লট (যেমন আছে তেমন রাখা হবে)' }), unknown.map(i => h('div', { class: 'card sm', text: i }))) : null,
-    h('div', { class: 'card' }, h('b', { text: 'Smartlink' }), h('p', { class: 'sm', text: 'শুধু Check পেজের "Continue to application" বাটনে ক্লিকে খোলে। ফাঁকা থাকলে বাটনটি সাইটে দেখাবে না।' }),
+    h('div', { class: 'card' }, h('b', { text: 'Smartlink (More details বাটন)' }), h('p', { class: 'sm', text: 'শুধু Check পেজের "Continue to application" বাটনে ক্লিকে খোলে। ফাঁকা থাকলে বাটনটি সাইটে দেখাবে না।' }),
       h('div', { class: 'pw' }, sm, h('button', { type: 'button', class: 'tg', text: 'সেভ', on: { click: () => {
         const u = sm.value.trim(); if (u && !isHttps(u)) { ui.err = 'Smartlink অবশ্যই https:// দিয়ে শুরু হওয়া সঠিক ঠিকানা হতে হবে।'; redraw(); return; }
         ui.err = ''; try { data.setSmart(u); toast('Smartlink সেভ হয়েছে।', 'ok'); } catch (e) { ui.err = e.message; } redraw(); } } }))),

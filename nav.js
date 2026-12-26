@@ -1,4 +1,4 @@
-export const V = 'b1';
+export const V = 'b2';
 // স্ক্রিন বদলের হিসাব (ট্যাব ও ভেতরের স্ক্রিনের স্তূপ)
 export const state = { tab: 'dash', stack: [] };
 export const ui = { busy: false, err: '', test: null };

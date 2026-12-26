@@ -1,4 +1,4 @@
-export const V = 'b1';
+export const V = 'b2';
 // ছোট সাহায্যকারী ফাংশন। সব UI নিরাপদ DOM দিয়ে বানানো হয় (কখনো innerHTML নয়)।
 export const $ = (s, r = document) => r.querySelector(s);
 

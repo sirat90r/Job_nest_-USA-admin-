@@ -1,10 +1,10 @@
-import { h, toast, bn, fmtTime, note, empty, badge, downloadBlob } from './util.js?v=b1';
-import * as data from './data.js?v=b1';
-import { makeZip, readZip } from './zip.js?v=b1';
-import { redraw, ui } from './nav.js?v=b1';
-import { checkSettings } from './validation.js?v=b1';
-import { pullAction } from './actions.js?v=b1';
-export const V = 'b1';
+import { h, toast, bn, fmtTime, note, empty, badge, downloadBlob } from './util.js?v=b2';
+import * as data from './data.js?v=b2';
+import { makeZip, readZip } from './zip.js?v=b2';
+import { redraw, ui } from './nav.js?v=b2';
+import { checkSettings } from './validation.js?v=b2';
+import { pullAction } from './actions.js?v=b2';
+export const V = 'b2';
 // ব্যাকআপ ও রিস্টোর। টোকেন, পাসওয়ার্ড বা চাবি কখনো এতে থাকে না।
 const BK = 'jn.bak.v1';
 export function list() { try { return JSON.parse(localStorage.getItem(BK)) || []; } catch (e) { return []; } }

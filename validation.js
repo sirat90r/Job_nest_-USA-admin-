@@ -1,9 +1,10 @@
-export const V = 'b1';
+export const V = 'b2';
 // সব যাচাই এক জায়গায়। সাইট যা পড়ে, শুধু সেটুকুই।
 export const STATES = 'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'.split(' ');
-export const CATEGORIES = [['warehouse', 'Warehouse'], ['remote', 'Remote'], ['noexp', 'No Experience']];
+export const DEFAULT_CATS = [{"id": "warehouse", "name": "Warehouse"}, {"id": "remote", "name": "Remote"}, {"id": "noexp", "name": "No Experience"}, {"id": "delivery", "name": "Delivery & Driving"}, {"id": "customer-service", "name": "Customer Service"}, {"id": "retail", "name": "Retail & Store"}, {"id": "food", "name": "Food & Restaurant"}, {"id": "cleaning", "name": "Cleaning"}, {"id": "security", "name": "Security"}, {"id": "healthcare", "name": "Healthcare"}, {"id": "construction", "name": "Construction & Labor"}, {"id": "office", "name": "Office & Data Entry"}];
+export const CATEGORIES = DEFAULT_CATS.map(c => [c.id, c.name]);
 export const JOB_TYPES = ['Full-time', 'Part-time'];
-export const SCHEDULES = ['Weekends', 'Evenings', 'Mornings', 'Nights'];
+export const SCHEDULES = ['Mornings', 'Evenings', 'Weekends', 'Nights'];
 export const PERIODS = [['hour', 'ঘণ্টায়'], ['week', 'সপ্তাহে'], ['month', 'মাসে'], ['year', 'বছরে']];
 
 const pad = n => String(n).padStart(2, '0');
@@ -28,7 +29,7 @@ export const payText = f => {
 // f = ফর্মের মান (সব স্ট্রিং)। ফল: { errors: [{k, m}], warnings: [text] }
 export function validateJob(f, otherIds) {
   const e = [], w = [], add = (k, m) => e.push({ k, m });
-  const t = f.title.trim(), c = f.company.trim(), s = f.summary.trim();
+  const t = f.title.trim(), c = f.company.trim(), s = f.details.trim();
   if (t.length < 3 || t.length > 120) add('title', 'টাইটেল ৩ থেকে ১২০ অক্ষরের হতে হবে।');
   if (c.length < 2 || c.length > 80) add('company', 'কোম্পানির নাম ২ থেকে ৮০ অক্ষরের হতে হবে।');
   if (!CATEGORIES.some(x => x[0] === f.category)) add('category', 'ক্যাটাগরি বাছুন।');
@@ -49,14 +50,12 @@ export function validateJob(f, otherIds) {
   if (f.applyEnd && !isDate(f.applyEnd)) add('applyEnd', 'আবেদন শেষের তারিখ সঠিক নয়।');
   if (isDate(f.applyStart) && isDate(f.applyEnd) && f.applyEnd < f.applyStart) add('applyEnd', 'শেষ তারিখ শুরুর আগে হতে পারে না।');
   if (f.openings !== '' && !(/^\d+$/.test(f.openings) && +f.openings >= 1 && +f.openings <= 9999)) add('openings', 'কতজন নেবে: ১ থেকে ৯৯৯৯-এর পূর্ণ সংখ্যা।');
-  if (s.length < 10 || s.length > 600) add('summary', 'সারাংশ ১০ থেকে ৬০০ অক্ষরের হতে হবে।');
-  const reqs = f.requirements.map(x => x.trim()).filter(Boolean);
-  if (reqs.length > 10) add('requirements', 'যোগ্যতা সর্বোচ্চ ১০টি।');
-  if (reqs.some(x => x.length > 150)) add('requirements', 'যোগ্যতার প্রতিটি লাইন ১৫০ অক্ষরের মধ্যে হতে হবে।');
+  if (s.length < 10 || s.length > 8000) add('details', 'Job details ১০ থেকে ৮০০০ অক্ষরের হতে হবে।');
+  if (f.code && !/^\d{6}$/.test(f.code)) add('code', 'কোড ঠিক ৬ ডিজিটের হতে হবে।');
   if (!isHttps(f.apply.trim()) || f.apply.trim().length > 500) add('apply', 'আবেদন লিংক https:// দিয়ে শুরু হওয়া সঠিক ঠিকানা হতে হবে।');
   if (!['draft', 'published'].includes(f.status)) add('status', 'স্ট্যাটাস বাছুন।');
   if (f.id && otherIds.has(f.id)) add('id', 'এই আইডি আগেই আছে।');
-  if (SCAM.test(t + ' ' + s + ' ' + reqs.join(' '))) w.push('লেখায় "guaranteed", "easy apply", "gift card" বা টাকা চাওয়ার মতো শব্দ আছে। সাইটের নিয়মে এটা নিষেধ।');
+  if (SCAM.test(t + ' ' + s)) w.push('লেখায় "guaranteed", "easy apply", "gift card" বা টাকা চাওয়ার মতো শব্দ আছে। সাইটের নিয়মে এটা নিষেধ।');
   if (/(^|\.)example\.(com|org|net)$/i.test((() => { try { return new URL(f.apply.trim()).hostname; } catch (x) { return ''; } })())) w.push('আবেদন লিংকটি নমুনা (example.com)। আসল কোম্পানির লিংক দিন।');
   if (isDate(f.applyEnd) && f.applyEnd < todayStr()) w.push('শেষ তারিখ পেরিয়ে গেছে। সাইট এই জব নিজে থেকে লুকিয়ে রাখবে।');
   if (isDate(f.applyStart) && f.applyStart > todayStr()) w.push('আবেদন শুরু ভবিষ্যতে। সাইটে "Opens in ... days" দেখাবে।');
@@ -70,6 +69,7 @@ export function checkSettings(o) {
   if (o.menu !== undefined && (!Array.isArray(o.menu) || o.menu.length > 8 || o.menu.some(m => !m || typeof m.label !== 'string' || !m.label.trim() || m.label.length > 30 || typeof m.url !== 'string' || !isMenuUrl(m.url)))) return 'মেনু ঠিক নেই (সর্বোচ্চ ৮টি; লিংক ./ দিয়ে শুরু অথবা https://)।';
   if (o.contactEmail && !isEmail(String(o.contactEmail))) return 'যোগাযোগের ইমেইল ঠিক নেই।';
   if (o.popular !== undefined && (!Array.isArray(o.popular) || o.popular.length > 8 || o.popular.some(x => typeof x !== 'string' || !x.trim() || x.length > 30))) return 'Popular সার্চ সর্বোচ্চ ৮টি, প্রতিটি ৩০ অক্ষরের মধ্যে।';
+  if (o.categories !== undefined && (!Array.isArray(o.categories) || !o.categories.length || o.categories.some(c => !c || !/^[a-z0-9-]+$/.test(c.id) || typeof c.name !== 'string' || !c.name.trim() || c.name.length > 30))) return 'ক্যাটাগরি তালিকা ঠিক নেই।';
   for (const k of ['siteName', 'tagline', 'introLine']) if (o[k] !== undefined && (typeof o[k] !== 'string' || o[k].length > 200)) return k + ' ঠিক নেই।';
   return '';
 }

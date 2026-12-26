@@ -88,3 +88,5 @@ button.card{font:inherit}
 input[type=date]{min-width:0;width:100%;-webkit-appearance:none;appearance:none}
 .row>*{min-width:0}
 b,.sm,.pay{overflow-wrap:anywhere}
+
+.pubbar{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5;padding:8px 0}

@@ -1,16 +1,16 @@
-import { h, icon, toast, bn, fmtTime, note } from './util.js?v=b1';
-import * as sec from './security.js?v=b1';
-import { AUTOLOCK_OPTIONS, getPrefs, setPrefs, getGh, setGh } from './store.js?v=b1';
-import * as data from './data.js?v=b1';
-import { getRepo, getFile, GhError } from './github.js?v=b1';
-import { state, ui, push, go, back, goBack, canGoBack, setRenderer, redraw, resetNav } from './nav.js?v=b1';
-import { jobsScreen } from './jobs.js?v=b1';
-import { adsScreen } from './ads.js?v=b1';
-import { settingsFormScreen, openSettingsForm } from './settings.js?v=b1';
-import { backupScreen } from './backup.js?v=b1';
-import { publishScreen } from './publish.js?v=b1';
-import { pullAction, errText } from './actions.js?v=b1';
-export const V = 'b1';
+import { h, icon, toast, bn, fmtTime, note } from './util.js?v=b2';
+import * as sec from './security.js?v=b2';
+import { AUTOLOCK_OPTIONS, getPrefs, setPrefs, getGh, setGh } from './store.js?v=b2';
+import * as data from './data.js?v=b2';
+import { getRepo, getFile, GhError } from './github.js?v=b2';
+import { state, ui, push, go, back, goBack, canGoBack, setRenderer, redraw, resetNav } from './nav.js?v=b2';
+import { jobsScreen } from './jobs.js?v=b2';
+import { adsScreen } from './ads.js?v=b2';
+import { settingsFormScreen, openSettingsForm } from './settings.js?v=b2';
+import { backupScreen } from './backup.js?v=b2';
+import { publishScreen } from './publish.js?v=b2';
+import { pullAction, errText } from './actions.js?v=b2';
+export const V = 'b2';
 export const APP_VERSION = '2.0';
 export { goBack, canGoBack };
 
@@ -36,6 +36,8 @@ export function draw() {
   });
   main.replaceChildren(navigator.onLine ? null : note('warn', 'আপনি অফলাইন। জব ও সেটিংস এডিট করা যাবে, কিন্তু GitHub থেকে আনা ও Publish ইন্টারনেট ছাড়া হবে না।'),
     state.stack.length ? state.stack[state.stack.length - 1]() : screens[state.tab]());
+  const top = state.stack[state.stack.length - 1];
+  if (data.hasData() && top !== publishScreen && (top || state.tab !== 'dash')) main.append(h('div', { class: 'pubbar' }, h('button', { type: 'button', class: 'btn g w', text: 'GitHub-এ Publish' + (n ? ' (' + bn(n) + ')' : ''), on: { click: () => push(publishScreen) } })));
   window.scrollTo(0, 0);
 }
 

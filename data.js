@@ -1,8 +1,8 @@
-import { vaultGet } from './security.js?v=b1';
-import { getGh } from './store.js?v=b1';
-import { getFile, GhError } from './github.js?v=b1';
-import { checkSettings, todayStr } from './validation.js?v=b1';
-export const V = 'b1';
+import { vaultGet } from './security.js?v=b2';
+import { getGh } from './store.js?v=b2';
+import { getFile, GhError } from './github.js?v=b2';
+import { checkSettings, todayStr, CATEGORIES, DEFAULT_CATS } from './validation.js?v=b2';
+export const V = 'b2';
 // ডেটার "Storage" স্তর: GitHub থেকে তিন ফাইল এনে ফোনে একটি কাজের কপি রাখা, বদল গোনা ও যাচাই।
 // অ্যাপ যে ঘর চেনে না, সেগুলো যেমন আছে তেমনই থাকে (কখনো মোছা হয় না)।
 const WC = 'jn.wc.v2';
@@ -14,11 +14,21 @@ const norm = o => JSON.stringify(o);
 try { localStorage.removeItem('jn.wc.v1'); } catch (e) { /* চলবে */ }
 
 let wc = (() => { try { const o = JSON.parse(localStorage.getItem(WC)); if (o && o.data && o.sha && o.orig) return o; } catch (e) { /* কিছু নেই */ } return null; })();
+export const catList = () => (wc && Array.isArray(wc.data.settings.categories) && wc.data.settings.categories.length ? wc.data.settings.categories : DEFAULT_CATS);
+export function syncCats() { CATEGORIES.splice(0, CATEGORIES.length, ...catList().map(c => [c.id, c.name])); }
+export function newCode(used = new Set((wc ? wc.data.jobs.jobs : []).map(j => j.code))) { let c; do { c = String(Math.floor(100000 + Math.random() * 900000)); } while (used.has(c)); used.add(c); return c; }
+export function saveCats(list, from, to) {
+  wc.data.settings.categories = clone(list);
+  if (from) for (const j of wc.data.jobs.jobs) if (j.category === from) { j.category = to; if (to === 'remote') { j.city = 'Remote'; j.state = 'US'; } }
+  commit();
+}
 function commit() {
+  syncCats();
   try { localStorage.setItem(WC, JSON.stringify(wc)); }
   catch (e) { throw new Error('ফোনের স্টোরেজ ভরে গেছে। ব্যাকআপ তালিকা থেকে পুরোনো ব্যাকআপ মুছুন।'); }
 }
 const cfgKey = c => [c.user, c.repo, c.branch, c.folder].join('/');
+syncCats();
 export const hasData = () => !!wc;
 export const getWC = () => wc;
 export const sameRepo = () => !wc || wc.cfg === cfgKey(getGh());
@@ -67,7 +77,7 @@ export async function pullFile(k) {
 }
 
 // ---- বদল চেনা ----
-const JL = { title: 'টাইটেল', company: 'কোম্পানি', city: 'শহর', state: 'রাজ্য', pay: 'বেতন', payMin: 'বেতন', payMax: 'বেতন', category: 'ক্যাটাগরি', jobType: 'জব টাইপ', schedule: 'schedule', postedDate: 'পোস্টের তারিখ', summary: 'সারাংশ', requirements: 'যোগ্যতা', apply: 'আবেদন লিংক', openings: 'কতজন', applyStart: 'আবেদন শুরু', applyEnd: 'আবেদন শেষ', status: 'স্ট্যাটাস', sample: 'নমুনা চিহ্ন' };
+const JL = { title: 'টাইটেল', company: 'কোম্পানি', city: 'শহর', state: 'রাজ্য', pay: 'বেতন', payMin: 'বেতন', payMax: 'বেতন', category: 'ক্যাটাগরি', jobType: 'জব টাইপ', schedule: 'schedule', postedDate: 'পোস্টের তারিখ', summary: 'সারাংশ', details: 'Job details', code: 'কোড', requirements: 'যোগ্যতা', apply: 'আবেদন লিংক', openings: 'কতজন', applyStart: 'আবেদন শুরু', applyEnd: 'আবেদন শেষ', status: 'স্ট্যাটাস', sample: 'নমুনা চিহ্ন' };
 const AL = { enabled: 'চালু/বন্ধ', type: 'ধরন', code: 'কোড', afterCard: 'অবস্থান' };
 const same = (a, b) => norm(a) === norm(b);
 export function diff(k, a, b) {
@@ -109,7 +119,7 @@ export const pendingDiffs = () => { const r = {}; for (const k of changedFiles()
 export function dirtyCount() { if (!wc) return 0; let n = 0; for (const k of changedFiles()) n += Math.max(1, diff(k, origObj(k), wc.data[k]).length); return n; }
 
 // ---- জব ----
-const MANAGED = ['status', 'sample', 'title', 'company', 'city', 'state', 'pay', 'payMin', 'payMax', 'category', 'jobType', 'schedule', 'postedDate', 'summary', 'requirements', 'apply', 'openings', 'applyStart', 'applyEnd'];
+const MANAGED = ['status', 'sample', 'title', 'company', 'city', 'state', 'pay', 'payMin', 'payMax', 'category', 'jobType', 'schedule', 'postedDate', 'summary', 'requirements', 'details', 'code', 'apply', 'openings', 'applyStart', 'applyEnd'];
 export const jobsList = () => (wc ? wc.data.jobs.jobs : []);
 export const getJob = id => jobsList().find(j => j.id === id) || null;
 export const jobIds = () => new Set(jobsList().map(j => j.id));
@@ -144,7 +154,7 @@ export function applySnapshot(part) { for (const k of Object.keys(part)) if (KEY
 
 // ---- Publish-এর জন্য ----
 export const serialize = k => JSON.stringify(wc.data[k], null, 1) + '\n';
-export const stampUpdated = () => { wc.data.jobs.updated = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'); commit(); };
+export const stampUpdated = () => { const used = new Set(wc.data.jobs.jobs.map(j => j.code)); for (const j of wc.data.jobs.jobs) if (!j.code) j.code = newCode(used); wc.data.jobs.updated = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'); commit(); };
 export const shaOf = k => wc.sha[k];
 export function markPublished(k, text, sha) { wc.orig[k] = norm(JSON.parse(text)); wc.sha[k] = sha; wc.publishedAt = Date.now(); commit(); }
 
