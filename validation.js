@@ -1,7 +1,7 @@
-export const V = 'b2';
+export const V = 'b3';
 // সব যাচাই এক জায়গায়। সাইট যা পড়ে, শুধু সেটুকুই।
 export const STATES = 'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'.split(' ');
-export const DEFAULT_CATS = [{"id": "warehouse", "name": "Warehouse"}, {"id": "remote", "name": "Remote"}, {"id": "noexp", "name": "No Experience"}, {"id": "delivery", "name": "Delivery & Driving"}, {"id": "customer-service", "name": "Customer Service"}, {"id": "retail", "name": "Retail & Store"}, {"id": "food", "name": "Food & Restaurant"}, {"id": "cleaning", "name": "Cleaning"}, {"id": "security", "name": "Security"}, {"id": "healthcare", "name": "Healthcare"}, {"id": "construction", "name": "Construction & Labor"}, {"id": "office", "name": "Office & Data Entry"}];
+export const DEFAULT_CATS = [{"id": "remote", "name": "Remote"}, {"id": "parttime", "name": "Part-Time"}, {"id": "weekend", "name": "Weekend"}, {"id": "noexp", "name": "No Experience"}];
 export const CATEGORIES = DEFAULT_CATS.map(c => [c.id, c.name]);
 export const JOB_TYPES = ['Full-time', 'Part-time'];
 export const SCHEDULES = ['Mornings', 'Evenings', 'Weekends', 'Nights'];

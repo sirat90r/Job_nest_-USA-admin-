@@ -90,3 +90,7 @@ input[type=date]{min-width:0;width:100%;-webkit-appearance:none;appearance:none}
 b,.sm,.pay{overflow-wrap:anywhere}
 
 .pubbar{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5;padding:8px 0}
+
+/* সব স্ক্রিনে ফোনের মতো এক কলাম */
+.scr,.nav,#toast{max-width:480px!important;margin-left:auto!important;margin-right:auto!important}
+.scr{margin-left:auto!important;width:100%}

@@ -1,8 +1,8 @@
-import { h, toast, bn, note, empty, badge, chipRow } from './util.js?v=b2';
-import * as data from './data.js?v=b2';
-import { isHttps } from './validation.js?v=b2';
-import { push, back, redraw, ui } from './nav.js?v=b2';
-export const V = 'b2';
+import { h, toast, bn, note, empty, badge, chipRow } from './util.js?v=b3';
+import * as data from './data.js?v=b3';
+import { isHttps } from './validation.js?v=b3';
+import { push, back, redraw, ui } from './nav.js?v=b3';
+export const V = 'b3';
 // সাইট ঠিক এই ৪৬টি স্লট চেনে। অচেনা স্লট (যদি থাকে) যেমন আছে তেমন রাখা হয়।
 const PG = { H: 'Home', C: 'Category', J: 'Job', R: 'Check', S: 'Scam Safety', A: 'About', K: 'Contact', P: 'Privacy', M: 'Terms', D: 'Disclaimer' };
 const GROUPS = [['home', 'Home'], ['cat', 'Category'], ['job', 'Job'], ['chk', 'Check'], ['saf', 'Scam Safety'], ['oth', 'অন্যান্য পেজ']];
@@ -100,6 +100,26 @@ function slotScreen() {
     S.id.startsWith('J') ? note('', 'Job পেজে Apply বাটনের আশপাশ অ্যাডমুক্ত রাখা হয়েছে (সাইটের নকশায় ঠিক করা)।') : null,
     h('div', { class: 'g2' }, h('button', { type: 'button', class: 'btn w', text: 'কোড মুছুন', on: { click: () => { S.code = ''; redraw(); } } }), h('button', { type: 'button', class: 'btn p w', id: 'saveslot', text: 'সেভ', on: { click: saveSlot } })));
 }
+// একই সাইজের খালি ঘর, আর আগে একই কোড থাকা ঘরে নতুন কোড বসে। আলাদা কোডের ঘর বদলায় না।
+function fillSameSize(id, type, oldCode, code, en) {
+  if (!code.trim()) return 0;
+  let n = 0;
+  for (const m of META) {
+    if (m.id === id) continue;
+    const s = slots()[m.id] || {};
+    if ((s.type || m.type) !== type) continue;
+    const c = (s.code || '').trim();
+    if (c && c !== oldCode.trim()) continue;
+    data.setSlot(m.id, { type, code });
+    if (en) {
+      data.setSlot(m.id, { enabled: true });
+      const p = feedProblem(m.id);
+      if (p && p.kind === 'err') data.setSlot(m.id, { enabled: false });
+    }
+    n++;
+  }
+  return n;
+}
 function saveSlot() {
   const m = metaOf(S.id); SE = ''; warn = [];
   if (!TYPES.some(t => t[0] === S.type)) { SE = 'ধরন বাছুন।'; return redraw(); }
@@ -110,7 +130,10 @@ function saveSlot() {
   if (p && p.kind === 'err') { SE = p.text; return redraw(); }
   if (S.en && !S.code.trim()) warn.push('স্লট চালু কিন্তু কোড নেই। সাইটে এটি জায়গা নেবে না।');
   const patch = { enabled: S.en, type: S.type, code: S.code }; if (m && m.feed) patch.afterCard = ac;
+  const old = Object.assign({}, slots()[S.id]);
   try { data.setSlot(S.id, patch); } catch (e) { SE = e.message; return redraw(); }
+  const filled = fillSameSize(S.id, S.type, (old.code || ''), S.code, S.en);
+  if (filled) warn.unshift('একই সাইজের আরও ' + bn(filled) + ' টি ঘরে কোড বসেছে। সাইটে পাঠাতে Publish করুন।');
   if (p) toast(p.text, 'warn');
   const w = warn; S = null; back(); toast(w.length ? w[0] : 'স্লট সেভ হয়েছে। সাইটে পাঠাতে Publish করুন।', w.length ? 'warn' : 'ok');
 }

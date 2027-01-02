@@ -1,14 +1,14 @@
-import { h, toast, bn, note, empty, badge, chipRow } from './util.js?v=b2';
-import * as data from './data.js?v=b2';
-import * as val from './validation.js?v=b2';
-import { push, back, redraw, ui } from './nav.js?v=b2';
-export const V = 'b2';
+import { h, toast, bn, note, empty, badge, chipRow } from './util.js?v=b3';
+import * as data from './data.js?v=b3';
+import * as val from './validation.js?v=b3';
+import { push, back, redraw, ui } from './nav.js?v=b3';
+export const V = 'b3';
 
 const flt = { q: '', status: 'all', cat: 'all', state: 'all', page: 1 };
 const PAGE = 10;
 let F = null, FE = {}, warnList = [], warned = false;
 
-const blank = () => ({ id: '', title: '', company: '', category: 'warehouse', state: 'TX', city: '', payMin: '', payMax: '', period: 'hour', jobType: 'Full-time', schedule: [], postedDate: val.todayStr(), applyStart: '', applyEnd: '', openings: '', details: '', code: '', apply: 'https://', status: 'draft', sample: false });
+const blank = () => ({ id: '', title: '', company: '', category: 'parttime', state: 'TX', city: '', payMin: '', payMax: '', period: 'hour', jobType: 'Full-time', schedule: [], postedDate: val.todayStr(), applyStart: '', applyEnd: '', openings: '', details: '', code: '', apply: 'https://', status: 'draft', sample: false });
 function fromJob(j) {
   const p = typeof j.pay === 'string' ? j.pay : '';
   return {

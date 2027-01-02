@@ -1,6 +1,6 @@
-import { h, fmtWait, bn, icon } from './util.js?v=b2';
-import * as sec from './security.js?v=b2';
-export const V = 'b2';
+import { h, fmtWait, bn, icon } from './util.js?v=b3';
+import * as sec from './security.js?v=b3';
+export const V = 'b3';
 
 function pwField(label, id) {
   const input = h('input', { type: 'password', id, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done' });

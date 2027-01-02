@@ -1,8 +1,8 @@
-import { toast, bn } from './util.js?v=b2';
-import * as data from './data.js?v=b2';
-import { GhError } from './github.js?v=b2';
-import { redraw, ui } from './nav.js?v=b2';
-export const V = 'b2';
+import { toast, bn } from './util.js?v=b3';
+import * as data from './data.js?v=b3';
+import { GhError } from './github.js?v=b3';
+import { redraw, ui } from './nav.js?v=b3';
+export const V = 'b3';
 export const errText = e => e instanceof GhError ? e.message : 'অপ্রত্যাশিত সমস্যা: ' + (e && e.message || e);
 // GitHub থেকে তিন ফাইল আবার আনা (স্থানীয় বদল থাকলে আগে জিজ্ঞেস করে)
 export async function pullAction() {

@@ -1,8 +1,8 @@
-import { h, toast, bn, note, empty } from './util.js?v=b2';
-import * as data from './data.js?v=b2';
-import { checkSettings, isMenuUrl, isEmail } from './validation.js?v=b2';
-import { back, redraw, ui } from './nav.js?v=b2';
-export const V = 'b2';
+import { h, toast, bn, note, empty } from './util.js?v=b3';
+import * as data from './data.js?v=b3';
+import { checkSettings, isMenuUrl, isEmail } from './validation.js?v=b3';
+import { back, redraw, ui } from './nav.js?v=b3';
+export const V = 'b3';
 // সাইট যে সেটিংস পড়ে শুধু সেগুলো। অচেনা ঘর যেমন আছে তেমন থাকে।
 let SF = null, SErr = '';
 export function openSettingsForm() {

@@ -1,8 +1,8 @@
-import { vaultGet } from './security.js?v=b2';
-import { getGh } from './store.js?v=b2';
-import { getFile, GhError } from './github.js?v=b2';
-import { checkSettings, todayStr, CATEGORIES, DEFAULT_CATS } from './validation.js?v=b2';
-export const V = 'b2';
+import { vaultGet } from './security.js?v=b3';
+import { getGh } from './store.js?v=b3';
+import { getFile, GhError } from './github.js?v=b3';
+import { checkSettings, todayStr, CATEGORIES, DEFAULT_CATS } from './validation.js?v=b3';
+export const V = 'b3';
 // ডেটার "Storage" স্তর: GitHub থেকে তিন ফাইল এনে ফোনে একটি কাজের কপি রাখা, বদল গোনা ও যাচাই।
 // অ্যাপ যে ঘর চেনে না, সেগুলো যেমন আছে তেমনই থাকে (কখনো মোছা হয় না)।
 const WC = 'jn.wc.v2';

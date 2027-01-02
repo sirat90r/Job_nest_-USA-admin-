@@ -1,12 +1,12 @@
-import { h, toast, bn, note, empty, badge } from './util.js?v=b2';
-import * as sec from './security.js?v=b2';
-import * as data from './data.js?v=b2';
-import { getGh } from './store.js?v=b2';
-import { getFile, putFile, GhError } from './github.js?v=b2';
-import { redraw, ui, back } from './nav.js?v=b2';
-import * as backup from './backup.js?v=b2';
-import { errText } from './actions.js?v=b2';
-export const V = 'b2';
+import { h, toast, bn, note, empty, badge } from './util.js?v=b3';
+import * as sec from './security.js?v=b3';
+import * as data from './data.js?v=b3';
+import { getGh } from './store.js?v=b3';
+import { getFile, putFile, GhError } from './github.js?v=b3';
+import { redraw, ui, back } from './nav.js?v=b3';
+import * as backup from './backup.js?v=b3';
+import { errText } from './actions.js?v=b3';
+export const V = 'b3';
 // Publish: যাচাই, দ্বন্দ্ব চেনা, GitHub-এ লেখা, আবার পড়ে মেলানো। GitHub নিশ্চিত না করলে "সফল" বলা হয় না।
 const pub = { running: false, steps: [], report: null };
 const norm = t => JSON.stringify(JSON.parse(t));
